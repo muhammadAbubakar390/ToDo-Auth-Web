@@ -1,6 +1,10 @@
 import React, { createContext, useState, useEffect, useContext } from 'react';
 import axios from 'axios';
 
+const api = axios.create({
+  baseURL: '/api',
+});
+
 const AuthContext = createContext();
 
 export const useAuth = () => useContext(AuthContext);
@@ -20,7 +24,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     try {
-      const res = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/login`, { email, password });
+      const res = await axios.post('/api/auth/login', { email, password });
       localStorage.setItem('token', res.data.token);
       localStorage.setItem('username', res.data.username);
       setToken(res.data.token);
@@ -33,7 +37,7 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (username, email, password) => {
     try {
-      const res = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/register`, { username, email, password });
+      const res = await axios.post('/api/auth/register', { username, email, password });
       localStorage.setItem('token', res.data.token);
       localStorage.setItem('username', res.data.username);
       setToken(res.data.token);
@@ -46,7 +50,7 @@ export const AuthProvider = ({ children }) => {
 
   const googleLogin = async (credential) => {
     try {
-      const res = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/google-login`, { credential });
+      const res = await axios.post('/api/auth/google-login', { credential });
       localStorage.setItem('token', res.data.token);
       localStorage.setItem('username', res.data.user.username);
       setToken(res.data.token);
